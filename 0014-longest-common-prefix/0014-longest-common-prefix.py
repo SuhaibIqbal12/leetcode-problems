@@ -1,19 +1,26 @@
 class Solution:
-    def longestCommonPrefix(self, strs: list[str]) -> str:
-        
+    def longestCommonPrefix(self, strs: List[str]) -> str:
 
-        if not strs:
-            return ""
-
-
+        # Sort the words alphabetically
         strs.sort()
-        first=strs[0]
-        last=strs[-1]
 
-        ans=""
+        # Store the first word
+        first = strs[0]
 
-        for i in range(min(len(first),len(last))):
-            if first[i]!=last[i]:
-                return ans
-            ans+=first[i]
-        return ans
+        # Store the last word
+        last = strs[-1]
+
+        # Find the length of the shorter word
+        length = min(len(first), len(last))
+
+        # Compare characters one by one
+        for i in range(length):
+
+            # Check if characters are different
+            if first[i] != last[i]:
+
+                # Return characters before the mismatch
+                return first[0:i]
+
+        # If all compared characters match
+        return first[0:length]
